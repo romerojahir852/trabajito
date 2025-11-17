@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <meta name="theme-color" content="#00b894" />
+  <title>Canasta Inteligente</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <header>
+    <h1> Canasta Inteligente</h1>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#simulador">Simulador</a>
+      <a href="#predicciones">Predicciones</a>
+      <a href="#productos">Productos</a>
+      <a href="#estadisticas">Estadísticas</a>
+    </nav>
+    <button id="modoToggle">🌙</button>
+  </header>
+
+  <main>
+
+    <!-- 🏠 SECCIÓN INICIO -->
+    <section id="inicio" class="seccion fade-in">
+      <h2>
+        Bienvenido a <strong>Canasta Inteligente</strong>
+        <button class="help-icon" data-help="inicio">?</button>
+      </h2>
+
+      <p>
+        <strong>Canasta Inteligente</strong> es una aplicación web diseñada para ayudar a los hogares ecuatorianos a 
+        <strong>optimizar su presupuesto en productos de la canasta básica</strong> ante los efectos de la inflación y la devaluación monetaria. 
+        Combina datos reales del <a href="https://www.ecuadorencifras.gob.ec/canasta/" target="_blank">INEC</a> con herramientas de análisis matemático 
+        para ofrecerte <strong>recomendaciones personalizadas</strong> y una visión clara de tu poder adquisitivo.
+      </p>
+
+      <div class="caracteristicas">
+        <h3>🧩 Funcionalidades Principales</h3>
+        <ol>
+          <li><strong>Simulador de Poder Adquisitivo:</strong> Ingresa tu sueldo mensual y descubre cuántas canastas básicas puedes cubrir en distintos meses y años.</li>
+          <li><strong>Comparador Interanual (ΔN):</strong> Analiza cómo ha cambiado tu capacidad de compra entre un año y otro mediante <code>Nm = Sm / Cm</code>.</li>
+          <li><strong>Visualización Gráfica:</strong> Evolución histórica del costo de la canasta básica (2010–2025).</li>
+          <li><strong>Comparador de Productos:</strong> Precios promedio por categorías para identificar productos más económicos.</li>
+          <li><strong>Alertas y Consejos Inteligentes:</strong> Sugerencias y notificaciones sobre cambios en precios o poder adquisitivo.</li>
+        </ol>
+      </div>
+
+      <div class="info-extra">
+        <p>Metodología mixta y algoritmo basado en <strong>Nm = Sm / Cm</strong> para resultados claros y útiles.</p>
+        <p>💡 <em>Objetivo:</em> Empoderar a hogares y pequeños comerciantes con información económica accionable.</p>
+      </div>
+
+      <button id="btnComenzar">🚀 Comenzar</button>
+    </section>
+
+    <!-- SECCIÓN SIMULADOR -->
+    <section id="simulador" class="seccion fade-in">
+      <h2>
+        1️⃣ Simulador de Poder Adquisitivo
+        <button class="help-icon" data-help="simulador">?</button>
+      </h2>
+      <div class="simulador-box">
+        <label for="sueldo">💰 Ingrese su sueldo mensual ($):</label>
+        <input type="number" id="sueldo" placeholder="Ejemplo: 500">
+
+        <label for="anioSelect">📆 Seleccione el año:</label>
+        <select id="anioSelect"></select>
+
+        <label for="mesSelect">🗓️ Seleccione el mes:</label>
+        <select id="mesSelect"></select>
+
+        <p>🛒 Costo actual de la canasta básica: <strong id="valorCanasta"></strong></p>
+
+        <button id="calcularBtn">Calcular</button>
+        <button id="compararBtn">Comparar con año anterior</button>
+      </div>
+
+      <div id="resultado" class="resultado-box"></div>
+      <div id="consejos" class="resultado-box"></div>
+    </section>
+
+    <!-- ========== SECCIÓN PREDICCIONES (NUEVA) ========== -->
+    <section id="predicciones" class="seccion pred-seccion">
+      <h2>
+        2️⃣ Predicción del costo de la canasta
+        <button class="help-icon" data-help="predicciones">?</button>
+      </h2>
+
+      <div class="pred-panel">
+        <div class="pred-form">
+          <label for="modeloPred">📐 Modelo matemático</label>
+          <select id="modeloPred">
+            <option value="lineal">Lineal: C(t) = a + b·t</option>
+            <option value="exponencial">Exponencial: C(t) = A·e^{k·t}</option>
+          </select>
+
+          <label for="anioObjetivo">📆 Año objetivo</label>
+          <input type="number" id="anioObjetivo" placeholder="Ej: 2027" min="2000" step="1">
+
+          <button id="btnCalcularPred">Predecir</button>
+        </div>
+
+        <div class="pred-resultado">
+          <div class="pred-ecuacion">
+            <h3>📊 Ecuación del modelo</h3>
+            <p id="ecuacionTexto">—</p>
+            <p class="r2" id="r2Texto">R²: —</p>
+          </div>
+
+          <div class="pred-valor">
+            <h3>🔮 Precio predicho</h3>
+            <p class="pred-precio" id="precioPredicho">—</p>
+            <p class="pred-nota" id="notaPred">Seleccione un año y modelo para estimar.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pred-grafico">
+        <div class="pred-filtros">
+          <label for="rangoHistoricoInicio">Rango histórico</label>
+          <select id="rangoHistoricoInicio"></select>
+          <span>—</span>
+          <select id="rangoHistoricoFin"></select>
+          <button id="btnAplicarRangoHistorico">Aplicar</button>
+        </div>
+        <canvas id="graficoPredicciones"></canvas>
+      </div>
+    </section>
+
+    <!-- SECCIÓN PRODUCTOS -->
+    <section id="productos" class="seccion fade-in">
+      <h2>
+        3️⃣ Comparador de Productos
+        <button class="help-icon" data-help="productos">?</button>
+      </h2>
+      <div id="listaProductos" class="productos-grid"></div>
+    </section>
+
+    <!-- SECCIÓN ESTADÍSTICAS -->
+    <section id="estadisticas" class="seccion fade-in">
+      <h2>
+        4️⃣ Evolución del costo de la canasta
+        <button class="help-icon" data-help="estadisticas">?</button>
+      </h2>
+
+      <div class="filtros-grafico">
+        <label>📅 Ver gráfico:</label>
+        <select id="modoGrafico">
+          <option value="todos">Todos los años</option>
+          <option value="rango">Por rango de años</option>
+        </select>
+
+        <div id="filtrosRango" style="display:none;">
+          <label>Desde:</label>
+          <select id="anioInicio"></select>
+          <label>Hasta:</label>
+          <select id="anioFin"></select>
+          <button id="aplicarRango">Aplicar</button>
+        </div>
+      </div>
+
+      <canvas id="graficoCanasta"></canvas>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Canasta Inteligente — Proyecto Grupo A</p>
+  </footer>
+
+  <!-- 📢 Sistema global de alertas emergentes -->
+  <div id="alertaGlobal" class="alerta-container"></div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "productos": [
+    { "nombre": "Cereales y derivados", "precio": 51.88, "unidad": "grupo" },
+    { "nombre": "Carne y preparaciones", "precio": 46.56, "unidad": "grupo" },
+    { "nombre": "Pescados y mariscos", "precio": 12.18, "unidad": "grupo" },
+    { "nombre": "Grasas y aceites comestibles", "precio": 12.13, "unidad": "grupo" },
+    { "nombre": "Leche, productos lácteos y huevos", "precio": 40.00, "unidad": "grupo" },
+    { "nombre": "Frutas", "precio": 14.20, "unidad": "grupo" },
+    { "nombre": "Legumbres, hortalizas y tubérculos", "precio": 31.00, "unidad": "grupo" },
+    { "nombre": "Pan y productos de panadería", "precio": 18.50, "unidad": "grupo" },
+    { "nombre": "Bebidas no alcohólicas", "precio": 9.60, "unidad": "grupo" },
+    { "nombre": "Alimentos fuera del hogar", "precio": 28.30, "unidad": "grupo" }
+  ]
+}
